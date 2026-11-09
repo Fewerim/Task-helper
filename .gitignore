@@ -1,0 +1,45 @@
+# Generated artifacts and local build outputs
+/tasks/*
+!/tasks/.gitkeep
+/output/*
+!/output/.gitkeep
+/bin/
+/build/
+/dist/
+/tmp/
+/task-helper
+/task-helper.exe
+*.test
+*.prof
+coverage.out
+coverage.html
+/coverage/
+
+# Local caches and Python environments
+/.cache/
+/.gocache/
+/.gomodcache/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local settings, secrets, editor and OS files
+.env
+.env.*
+!.env.example
+compose.override.yaml
+compose.override.yml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log
+*.tmp
+
+# Keep sources, Makefile, Dockerfile, compose.yaml, requirements.txt,
+# templates, styles, test fixtures and utility code under version control.

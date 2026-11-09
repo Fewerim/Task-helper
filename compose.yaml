@@ -1,0 +1,29 @@
+services:
+  task-helper:
+    build:
+      context: .
+      target: runtime
+    image: task-helper:local
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /work
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,noexec,size=128m
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - .:/work:ro
+      - ./output:/work/output:rw
+      - ./styles:/app/styles:ro
+    environment:
+      FILE: "${FILE:-}"
+      TASKS_DIR: "${TASKS_DIR:-tasks}"
+      OUT_DIR: output
+    command: [help]
+  tests:
+    build:
+      context: .
+      target: test
+    profiles: [test]
+    command: [python, -m, unittest, discover, -s, tests, -v]
