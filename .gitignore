@@ -1,6 +1,10 @@
 # Generated artifacts and local build outputs
 /tasks/*
 !/tasks/.gitkeep
+/projects/*
+!/projects/.gitkeep
+/materials/*
+!/materials/.gitkeep
 /output/*
 !/output/.gitkeep
 /bin/
