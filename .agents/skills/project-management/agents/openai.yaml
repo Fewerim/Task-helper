@@ -1,0 +1,4 @@
+interface:
+  display_name: "Задачи проекта"
+  short_description: "Карточки проектов, статусы задач и будущие планы"
+  default_prompt: "Используй $project-management, чтобы обсудить изменения в списке задач проекта."
