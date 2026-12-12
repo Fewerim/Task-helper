@@ -5,8 +5,6 @@
 !/projects/.gitkeep
 /materials/*
 !/materials/.gitkeep
-/output/*
-!/output/.gitkeep
 /bin/
 /build/
 /dist/
@@ -46,4 +44,4 @@ Thumbs.db
 *.tmp
 
 # Keep sources, Makefile, Dockerfile, compose.yaml, requirements.txt,
-# templates, styles, test fixtures and utility code under version control.
+# templates, test fixtures and utility code under version control.

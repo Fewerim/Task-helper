@@ -1,2 +1,1 @@
 markdown-it-py==4.2.0
-weasyprint==70.0

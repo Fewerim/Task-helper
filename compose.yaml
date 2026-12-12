@@ -7,20 +7,21 @@ services:
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     working_dir: /work
     read_only: true
-    tmpfs:
-      - /tmp:rw,nosuid,noexec,size=128m
     network_mode: none
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     volumes:
       - .:/work:ro
-      - ./output:/work/output:rw
-      - ./styles:/app/styles:ro
     environment:
       FILE: "${FILE:-}"
       TASKS_DIR: "${TASKS_DIR:-tasks}"
-      OUT_DIR: output
     command: [help]
+  task-writer:
+    extends: task-helper
+    profiles: [write]
+    volumes:
+      - ./tasks:/work/tasks:rw
+      - ./projects:/work/projects:rw
   tests:
     build:
       context: .
